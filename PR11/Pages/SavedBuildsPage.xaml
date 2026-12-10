@@ -1,0 +1,48 @@
+﻿<Page x:Class="PR11.Pages.SavedBuildsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:PR11.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="SavedBuildsPage">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ListBox x:Name="BuildsList" Grid.RowSpan="2" SelectionChanged="BuildsList_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Margin="5">
+                        <TextBlock.Text>
+                            <MultiBinding StringFormat="{}{0} (автор: {1})">
+                                <Binding Path="name"/>
+                                <Binding Path="author"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <DataGrid x:Name="PartsGrid" Grid.Column="1" Margin="10,0,0,0"
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Тип" Binding="{Binding TypeName}"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding name}" Width="*"/>
+                <DataGridTextColumn Header="Характеристики" Binding="{Binding Characteristics}" Width="*"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding price, StringFormat=N0}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock x:Name="TotalPrice" Grid.Column="1" Grid.Row="1" Margin="10,5" FontSize="18" FontWeight="Bold"/>
+    </Grid>
+</Page>

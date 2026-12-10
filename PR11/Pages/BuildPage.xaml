@@ -1,0 +1,71 @@
+﻿<Page x:Class="PR11.Pages.BuildPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:PR11.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="BuildPage">
+
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+            <TextBox x:Name="SearchBox" Width="200" TextChanged="Filter_Changed"/>
+            <ComboBox x:Name="ManufacturerBox" Width="180" Margin="10,0" SelectionChanged="Filter_Changed"/>
+        </StackPanel>
+
+        <DataGrid x:Name="PartsGrid" Grid.Row="1" Grid.RowSpan="2" Margin="0,10,10,0"
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Тип" Binding="{Binding TypeName}"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding name}" Width="*"/>
+                <DataGridTextColumn Header="Характеристики" Binding="{Binding Characteristics}" Width="*"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding price, StringFormat=N0}"/>
+                <DataGridTemplateColumn>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Добавить" Click="Add_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Column="1" Text="Моя сборка" FontSize="20" FontWeight="Bold"/>
+        <DataGrid x:Name="BuildGrid" Grid.Column="1" Grid.Row="1" Margin="0,10,0,0"
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding name}" Width="*"/>
+                <DataGridTextColumn Header="Характеристики" Binding="{Binding Characteristics}" Width="*"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding price, StringFormat=N0}"/>
+                <DataGridTemplateColumn>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="X" Click="Del_Click"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Column="1" Grid.Row="2">
+            <TextBlock x:Name="TotalPrice" Text="Итого: 0 ₽" FontSize="18" FontWeight="Bold"/>
+            <TextBlock Text="Название сборки"/>
+            <TextBox x:Name="NameBox"/>
+            <TextBlock Text="Автор"/>
+            <TextBox x:Name="AuthorBox"/>
+            <Button Content="Сохранить сборку" Height="40" Margin="0,5" Click="Save_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>
