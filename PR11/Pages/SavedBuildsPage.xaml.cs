@@ -38,6 +38,7 @@ namespace PR11.Pages
 
             PartsGrid.ItemsSource = parts;                              
             TotalPrice.Text = "Итого: " + parts.Sum(p => p.price).ToString("N0") + " ₽"; 
+
         }
     }
 }
